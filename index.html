@@ -8,9 +8,9 @@
 :root{color-scheme:dark;--ink:rgba(228,238,248,.9);--glass:rgba(10,18,30,.7);--line:rgba(255,255,255,.16)}
 html,body{height:100%;margin:0;background:#06101a;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#hint{position:fixed;left:0;right:0;top:40%;text-align:center;pointer-events:none;transition:opacity 2s ease;text-shadow:0 2px 14px rgba(0,0,0,.45);padding:0 24px}
-#hint b{display:block;font-size:24px;font-weight:300;letter-spacing:.32em;margin-bottom:12px}
-#hint span{font-size:13px;letter-spacing:.2em;opacity:.7}
+#hint{position:fixed;right:max(18px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px));text-align:right;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.5);z-index:1}
+#hint b{display:block;font-size:14px;font-weight:400;letter-spacing:.28em;margin-bottom:6px;opacity:.85}
+#hint span{font-size:12px;letter-spacing:.12em;opacity:.6}
 #open{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:11px 18px;font:inherit;font-size:14px;letter-spacing:.06em;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:2}
 #panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 56px);width:min(280px,calc(100vw - 32px));box-sizing:border-box;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:18px;font-size:14px;z-index:2}
 #panel[hidden]{display:none}
@@ -102,7 +102,6 @@ cv.addEventListener('pointerdown',e=>{
   const p={x:e.clientX/CELL,y:e.clientY/CELL,sp:0,depth:0};p.px=p.x;p.py=p.y;
   ptrs.set(e.pointerId,p);
   impulse(p.x,p.y,-0.7*depth);            // gentle tap
-  hint.style.opacity=0;
 });
 cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(p){p.x=e.clientX/CELL;p.y=e.clientY/CELL}});
 function release(e){
